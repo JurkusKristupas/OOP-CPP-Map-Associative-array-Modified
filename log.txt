@@ -1,0 +1,62 @@
+MAP TESTS
+
+Test 1: create
+Inserted math -> 10
+Inserted physics -> 8
+Inserted history -> 7 with operator+=
+map1: Map(size=3): math->10 physics->8 history->7 
+1.1 create finished [OK]
+
+Test 2: read
+Reading values from map1
+2.1 read math [OK]
+2.2 read physics [OK]
+2.3 read history [OK]
+
+Test 3: update
+Updated math to 100
+Updated physics to 9 with operator*=
+map1: Map(size=3): math->100 physics->9 history->7 
+3.1 updated math [OK]
+3.2 updated physics [OK]
+
+Test 4: deep copy
+Copied map1 into map2
+map2: Map(size=3): math->100 physics->9 history->7 
+Changed map1 math to 500
+map1: Map(size=3): math->500 physics->9 history->7 
+map2: Map(size=3): math->100 physics->9 history->7 
+4.1 copied object unchanged [OK]
+4.2 objects are different [OK]
+
+Test 5: delete
+Removed history
+map1: Map(size=2): math->500 physics->9 
+5.1 delete history [OK]
+Removed physics with operator-=
+map1: Map(size=1): math->500 
+5.2 delete physics [OK]
+
+Test 6: exceptions
+Caught MapException: Map error: Duplicate key
+6.1 duplicate key [OK]
+Caught out_of_range: Key not found
+6.2 missing key [OK]
+Caught invalid_argument: Key cannot be empty
+6.3 empty key [OK]
+
+Test 7: comparison
+a: Map(size=2): x->1 y->2 
+b: Map(size=2): x->1 y->2 
+c: Map(size=1): x->1 
+7.1 a == b [OK]
+7.2 a != b [OK]
+7.3 c < a [OK]
+7.4 a > c [OK]
+
+Test 8: clean
+Before clean: Map(size=2): x->1 y->2 
+After clean: Map(size=0): 
+8.1 clean works [OK]
+
+TESTS FINISHED
